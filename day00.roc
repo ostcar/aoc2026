@@ -1,4 +1,27 @@
-import "day00.input" as puzzle_input : Str
+import "day.input" as puzzle_input : Str
+
+day1 : Str -> Try(Str, _)
+day1 = |_input| {
+	Err(Todo("Day1"))
+}
+
+day2 : Str -> Try(Str, _)
+day2 = |_input| {
+	Err(Todo("Day2"))
+}
+
+example_input =
+	\\Example Input
+
+# expect {
+# 	got = day1(example_input)?
+# 	got == "TODO"
+# }
+
+# expect {
+# 	got = day2(example_input)?
+# 	got == "TODO"
+# }
 
 main! : List(Str) => Try({}, [Exit(I8)])
 main! = |args| {
@@ -24,29 +47,6 @@ run! = |args| {
 	echo!("${result}\n")
 	Ok({})
 }
-
-day1 : Str -> Try(Str, _)
-day1 = |_input| {
-	Err(Todo("Day1"))
-}
-
-day2 : Str -> Try(Str, _)
-day2 = |_input| {
-	Err(Todo("Day2"))
-}
-
-example_input =
-	\\Example Input
-
-# expect {
-# 	got = day1(example_input)?
-# 	got == "TODO"
-# }
-#
-# expect {
-# 	got = day2(example_input)?
-# 	got == "TODO"
-# }
 
 parse_args = |args| {
 	if args.contains("-h") {
