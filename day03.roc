@@ -1,7 +1,7 @@
 import "day03.input" as puzzle_input : Str
 
-day1 : Str -> Try(Str, _)
-day1 = |input| {
+part1 : Str -> Try(Str, _)
+part1 = |input| {
 	grid = parse(input)
 
 	grid
@@ -23,8 +23,8 @@ day1 = |input| {
 		|> Ok
 }
 
-day2 : Str -> Try(Str, _)
-day2 = |input| {
+part2 : Str -> Try(Str, _)
+part2 = |input| {
 	grid = parse(input)
 	each_tree(
 		grid,
@@ -133,7 +133,7 @@ expect {
 		\\.....
 		\\.....
 		\\#...#
-	got = day1(input)?
+	got = part1(input)?
 	got == "1"
 }
 
@@ -144,7 +144,7 @@ expect {
 		\\.....
 		\\.#..#
 		\\.....
-	got = day1(input)?
+	got = part1(input)?
 	got == "1"
 }
 
@@ -155,7 +155,7 @@ expect {
 		\\.##..
 		\\.##..
 		\\.....
-	got = day1(input)?
+	got = part1(input)?
 	got == "1"
 }
 
@@ -166,7 +166,7 @@ expect {
 		\\##.##
 		\\.#.#.
 		\\.##.#
-	got = day1(input)?
+	got = part1(input)?
 	got == "1"
 }
 
@@ -176,7 +176,7 @@ expect {
 		\\.##.
 		\\.##.
 		\\#..#
-	got = day1(input)?
+	got = part1(input)?
 	got == "2"
 }
 
@@ -187,7 +187,7 @@ expect {
 		\\..#.#
 		\\.....
 		\\#.#.#
-	got = day1(input)?
+	got = part1(input)?
 	got == "2"
 }
 
@@ -200,7 +200,7 @@ expect {
 		\\#...#..
 		\\.......
 		\\..#...#
-	got = day1(input)?
+	got = part1(input)?
 	got == "2"
 }
 
@@ -211,7 +211,7 @@ expect {
 		\\.....
 		\\#.##.
 		\\..##.
-	got = day1(input)?
+	got = part1(input)?
 	got == "2"
 }
 
@@ -222,7 +222,7 @@ expect {
 		\\#.#.#
 		\\.....
 		\\#.#.#
-	got = day1(input)?
+	got = part1(input)?
 	got == "5"
 }
 
@@ -233,7 +233,7 @@ expect {
 		\\#####
 		\\#####
 		\\#####
-	got = day1(input)?
+	got = part1(input)?
 	got == "30"
 }
 
@@ -244,7 +244,7 @@ expect {
 		\\.....
 		\\.....
 		\\#...#
-	got = day2(input)?
+	got = part2(input)?
 	got == "1"
 }
 
@@ -255,7 +255,7 @@ expect {
 		\\.....
 		\\#....
 		\\...#.
-	got = day2(input)?
+	got = part2(input)?
 	got == "1"
 }
 
@@ -266,7 +266,7 @@ expect {
 		\\#...#
 		\\.....
 		\\..#..
-	got = day2(input)?
+	got = part2(input)?
 	got == "1"
 }
 
@@ -279,7 +279,7 @@ expect {
 		\\......#
 		\\.......
 		\\..#....
-	got = day2(input)?
+	got = part2(input)?
 	got == "1"
 }
 
@@ -292,7 +292,7 @@ expect {
 		\\.......
 		\\.......
 		\\#..#..#
-	got = day2(input)?
+	got = part2(input)?
 	got == "6"
 }
 
@@ -305,7 +305,7 @@ expect {
 		\\#....#.
 		\\..#....
 		\\....#..
-	got = day2(input)?
+	got = part2(input)?
 	got == "6"
 }
 
@@ -316,7 +316,7 @@ expect {
 		\\##.##
 		\\.#.#.
 		\\.##.#
-	got = day2(input)?
+	got = part2(input)?
 	got == "5"
 }
 
@@ -329,7 +329,7 @@ expect {
 		\\#######
 		\\#######
 		\\#######
-	got = day2(input)?
+	got = part2(input)?
 	got == "196"
 }
 
@@ -347,10 +347,10 @@ run! : List(Str) => Try({}, _)
 run! = |args| {
 	input = puzzle_input.trim()
 	result = match parse_args(args) {
-		Part1 => day1(input)?
-		Part2 => day2(input)?
+		Part1 => part1(input)?
+		Part2 => part2(input)?
 		Both => {
-			"day1: ${day1(input)?}\n\nday2: ${day2(input)?}"
+			"day1: ${part1(input)?}\n\nday2: ${part2(input)?}"
 		}
 		Help(message) => message
 	}

@@ -1,7 +1,7 @@
 import "day02.input" as puzzle_input : Str
 
-day1 : Str -> Try(Str, _)
-day1 = |input| {
+part1 : Str -> Try(Str, _)
+part1 = |input| {
 	input
 		.trim()
 		.to_utf8()
@@ -31,8 +31,8 @@ day1 = |input| {
 		|> Ok
 }
 
-day2 : Str -> Try(Str, _)
-day2 = |input| {
+part2 : Str -> Try(Str, _)
+part2 = |input| {
 	letter_count =
 		input
 			.trim()
@@ -81,43 +81,43 @@ fillup = |letter_count| {
 }
 
 expect {
-	got = day1("obbvb")?
+	got = part1("obbvb")?
 	got == "16"
 }
 
 expect {
-	got = day1("roygbv")?
+	got = part1("roygbv")?
 	got == "11"
 }
 
 expect {
-	got = day1("vbgyor")?
+	got = part1("vbgyor")?
 	got == "30"
 }
 
 expect {
-	got = day1("vvvvvv")?
+	got = part1("vvvvvv")?
 	got == "35"
 }
 
 expect {
-	got = day2("rybryb")?
+	got = part2("rybryb")?
 	dbg (got)
 	got == "32"
 }
 
 expect {
-	got = day2("vrvbvg")?
+	got = part2("vrvbvg")?
 	got == "33"
 }
 
 expect {
-	got = day2("groovyyoyo")?
+	got = part2("groovyyoyo")?
 	got == "55"
 }
 
 expect {
-	got = day2("roygbvroygbvroygbv")?
+	got = part2("roygbvroygbvroygbv")?
 	got == "103"
 }
 
@@ -135,10 +135,10 @@ run! : List(Str) => Try({}, _)
 run! = |args| {
 	input = puzzle_input.trim()
 	result = match parse_args(args) {
-		Part1 => day1(input)?
-		Part2 => day2(input)?
+		Part1 => part1(input)?
+		Part2 => part2(input)?
 		Both => {
-			"day1: ${day1(input)?}\n\nday2: ${day2(input)?}"
+			"day1: ${part1(input)?}\n\nday2: ${part2(input)?}"
 		}
 		Help(message) => message
 	}

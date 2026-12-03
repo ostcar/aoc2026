@@ -1,12 +1,12 @@
 import "day01.input" as puzzle_input : Str
 
-day1 : Str -> Try(Str, _)
-day1 = |input| {
+part1 : Str -> Try(Str, _)
+part1 = |input| {
 	by_amount(input, |list| list.sort_by_reversed(|(_, v)| v))
 }
 
-day2 : Str -> Try(Str, _)
-day2 = |input| {
+part2 : Str -> Try(Str, _)
+part2 = |input| {
 	by_amount(input, |list| list.sort_by(|(_, v)| v))
 }
 
@@ -62,12 +62,12 @@ example_input =
 	\\
 
 expect {
-	got = day1(example_input)?
+	got = part1(example_input)?
 	got == "186276"
 }
 
 expect {
-	got = day2(example_input)?
+	got = part2(example_input)?
 	got == "193050"
 }
 
@@ -85,10 +85,10 @@ run! : List(Str) => Try({}, _)
 run! = |args| {
 	input = puzzle_input.trim()
 	result = match parse_args(args) {
-		Part1 => day1(input)?
-		Part2 => day2(input)?
+		Part1 => part1(input)?
+		Part2 => part2(input)?
 		Both => {
-			"day1: ${day1(input)?}\n\nday2: ${day2(input)?}"
+			"day1: ${part1(input)?}\n\nday2: ${part2(input)?}"
 		}
 		Help(message) => message
 	}
