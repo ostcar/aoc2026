@@ -3,7 +3,6 @@ import "day04.input" as puzzle_input : Str
 part1 : Str -> Try(Str, _)
 part1 = |input| {
 	input
-		.trim()
 		.to_utf8()
 		.split_on('\n')
 		.fold(0, |acc, list| find_shortest_chunk(list) + acc)
@@ -14,7 +13,6 @@ part1 = |input| {
 part2 : Str -> Try(Str, _)
 part2 = |input| {
 	input
-		.trim()
 		.to_utf8()
 		.drop_if(|e| e == '\n')
 		|> find_shortest_chunk
@@ -22,18 +20,19 @@ part2 = |input| {
 		|> Ok
 }
 
+## The idea is to cut the input to chunks with List.chunks_of(n). First chunks
+## of one element, then chunks of two elements and so on. For each chunk-len,
+## check, if all chunks are equal. '?' are jokers, that are allways equal.
 find_shortest_chunk : List(U8) -> U64
 find_shortest_chunk = |list| {
 	(1..=list.len()).iter()
 		|> List.from_iter
-		.find_first(
-			|n| {
-				all_equal(list.chunks_of(n))
-			},
-		) ?? list.len().plus(1)
-		.minus(1)
+		.find_first(|n| all_equal(list.chunks_of(n))) ?? list.len()
 }
 
+## The input is a list of chunks: [[rgb],[rgb],[rgb]]. The function returns
+## True, if all chunks are equal. I uses the custom `compare` function, that
+## handles '?' as jokers.
 all_equal : List(List(U8)) -> Bool
 all_equal = |list_of_lists| {
 	match (list_of_lists) {
@@ -55,37 +54,30 @@ all_equal_helper = |list_of_lists, cmp| {
 	}
 }
 
+## Two lists are equal, if all elements are equal. '?' are jokers, that are
+## allways equal. If one list is longer then only the elements of the shorter
+## list are used. As if the longer list gets a padding of '?'.
+##
+## If a joker was compared to a concret value, it becomes this value. Returns a
+## new list, where all used jokers are changed to there concret value.
 compare : List(U8), List(U8) -> [Equal(List(U8)), NotEqual]
 compare = |list1, list2| {
-	# `match (list1, list2)` is not implemeted
-	# Iter.map2 does not exist
-	# List.map2_until does not exist.
-	# Since the imput strings are short, I think this is ok
-	List.map2(
-		list1,
-		list2,
-		|e1, e2| {
+	compare_helper(list1, list2, List.with_capacity(list1.len()))
+}
+
+compare_helper : List(U8), List(U8), List(U8) -> [Equal(List(U8)), NotEqual]
+compare_helper = |list1, list2, result| {
+	match (list1, list2) {
+		([e1, .. as rest1], [e2, .. as rest2]) => {
 			match (e1, e2) {
-				('?', '?') => Equal('?')
-				('?', a) => Equal(a)
-				(a, '?') => Equal(a)
-				(a, b) => if (a == b) Equal(a) else NotEqual
+				('?', '?') => compare_helper(rest1, rest2, result.append('?'))
+				('?', a) | (a, '?') => compare_helper(rest1, rest2, result.append(a))
+				(a, b) if a == b => compare_helper(rest1, rest2, result.append(a))
+				_ => NotEqual
 			}
-		},
-	).fold(
-		Equal([]),
-		|acc, e| {
-			match acc {
-				NotEqual => NotEqual
-				Equal(list) => {
-					match e {
-						NotEqual => NotEqual
-						Equal(c) => Equal(list.append(c))
-					}
-				}
-			}
-		},
-	)
+		}
+		_ => Equal(result)
+	}
 }
 
 expect {
